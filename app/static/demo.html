@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HemoPulse | Demo Console</title>
+  <style>
+    :root { --ink:#172333; --blue:#176a9e; --aqua:#dff4f4; --line:#d5e1e9; --paper:#f6fbfc; --danger:#9e2d2d; }
+    * { box-sizing:border-box; } body { margin:0; background:var(--paper); color:var(--ink); font:16px system-ui,-apple-system,Segoe UI,sans-serif; }
+    header { padding:34px max(24px, calc((100% - 1100px)/2)); background:linear-gradient(120deg,#123451,#176a9e); color:white; }
+    h1 { margin:0; font-size:2rem; } header p { margin:.45rem 0 0; color:#d8eff7; }
+    main { max-width:1100px; margin:28px auto; padding:0 24px 45px; } .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+    .wide { grid-column:1/-1; } section { background:white; border:1px solid var(--line); border-radius:14px; padding:22px; box-shadow:0 3px 12px #0e3d5310; }
+    h2 { margin:0 0 6px; font-size:1.15rem; } .hint { color:#587082; font-size:.9rem; margin:0 0 18px; }
+    label { display:block; font-size:.88rem; font-weight:650; margin:12px 0 5px; } input, select { width:100%; padding:10px; border:1px solid #b7cad6; border-radius:7px; font:inherit; }
+    .fields { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } button { margin-top:17px; background:var(--blue); color:white; border:0; padding:11px 16px; border-radius:7px; font-weight:700; cursor:pointer; } button:hover { background:#10567f; }
+    button.secondary { background:#e4f0f5; color:#17445f; margin-left:8px; } pre { margin:16px 0 0; padding:14px; background:#102837; color:#dcf4f6; border-radius:8px; min-height:56px; white-space:pre-wrap; overflow-wrap:anywhere; }
+    .notice { background:var(--aqua); border-left:4px solid #2f9b98; padding:13px; border-radius:6px; font-size:.9rem; } .error { color:var(--danger); }
+    @media (max-width:700px) { .grid,.fields { grid-template-columns:1fr; } .wide { grid-column:auto; } }
+  </style>
+</head>
+<body>
+  <header><h1>HemoPulse</h1><p>Demo console for account access and screening-model presentation</p></header>
+  <main>
+    <div class="notice">This is a project demonstration. Screening results are provisional and must not guide healthcare decisions.</div>
+    <div class="grid" style="margin-top:20px">
+      <section>
+        <h2>Create account</h2><p class="hint">Creates a Supabase Auth user.</p>
+        <form id="signupForm"><label>Email<input name="email" type="email" required placeholder="demo@example.com"></label><label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label><button>Create account</button></form><pre id="signupResult">Ready.</pre>
+      </section>
+      <section>
+        <h2>Sign in</h2><p class="hint">Use the account you created above.</p>
+        <form id="signinForm"><label>Email<input name="email" type="email" required placeholder="demo@example.com"></label><label>Password<input name="password" type="password" minlength="8" required placeholder="Your password"></label><button>Sign in</button></form><pre id="signinResult">No active session.</pre>
+      </section>
+      <section class="wide">
+        <h2>Demo screening input</h2><p class="hint">Sample values are prefilled for a judge demonstration. RGB ratios should total roughly 100.</p>
+        <form id="predictionForm"><div class="fields"><label>Red ratio (%)<input name="red_ratio" type="number" step="0.01" min="0" max="100" value="34.8" required></label><label>Green ratio (%)<input name="green_ratio" type="number" step="0.01" min="0" max="100" value="33.7" required></label><label>Blue ratio (%)<input name="blue_ratio" type="number" step="0.01" min="0" max="100" value="31.5" required></label><label>Age (optional)<input name="patient_age" type="number" min="0" max="120" value="25"></label><label>Gender (optional)<select name="patient_gender"><option>Female</option><option>Male</option><option>Other</option></select></label></div><button>Run demo prediction</button><button type="button" class="secondary" id="health">Check API status</button></form><pre id="predictionResult">Sample input is ready.</pre>
+      </section>
+    </div>
+  </main>
+  <script>
+    async function call(endpoint, data) { const response = await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); const body=await response.json(); if(!response.ok) throw new Error(body.detail || 'Request failed'); return body; }
+    function dataFrom(form) { return Object.fromEntries(new FormData(form)); }
+    function output(id, value) { document.getElementById(id).textContent = typeof value === 'string' ? value : JSON.stringify(value,null,2); }
+    document.getElementById('signupForm').addEventListener('submit', async e => { e.preventDefault(); try { output('signupResult', await call('/api/v1/auth/signup',dataFrom(e.target))); } catch (err) { output('signupResult','Error: '+err.message); } });
+    document.getElementById('signinForm').addEventListener('submit', async e => { e.preventDefault(); try { const r=await call('/api/v1/auth/signin',dataFrom(e.target)); sessionStorage.setItem('hemopulse_session',r.access_token); delete r.access_token; output('signinResult',r); } catch (err) { output('signinResult','Error: '+err.message); } });
+    document.getElementById('predictionForm').addEventListener('submit', async e => { e.preventDefault(); const d=dataFrom(e.target); for (const k of ['red_ratio','green_ratio','blue_ratio','patient_age']) d[k]=d[k] === '' ? null : Number(d[k]); try { output('predictionResult',await call('/api/v1/predict/eyelid',d)); } catch (err) { output('predictionResult','Error: '+err.message); } });
+    document.getElementById('health').addEventListener('click', async () => { try { const r=await fetch('/'); output('predictionResult',await r.json()); } catch (err) { output('predictionResult','Error: '+err.message); } });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1560" viewBox="0 0 1200 1560" role="img" aria-labelledby="title desc">
+  <title id="title">Run HemoPulse locally in Visual Studio Code</title>
+  <desc id="desc">Four steps: open the project folder, create and install a Python environment, start the backend and frontend VS Code tasks, then open localhost port 5173.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#fbf7f3"/><stop offset="1" stop-color="#eee7ef"/></linearGradient>
+    <linearGradient id="plum" x2="1" y2="1"><stop stop-color="#3c3342"/><stop offset="1" stop-color="#28232d"/></linearGradient>
+    <filter id="shadow" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="#372d3b" flood-opacity=".12"/></filter>
+  </defs>
+  <rect width="1200" height="1560" fill="url(#paper)"/>
+  <circle cx="1060" cy="104" r="190" fill="#b8abc7" opacity=".14"/>
+  <circle cx="114" cy="1388" r="190" fill="#d7cbdc" opacity=".2"/>
+  <g font-family="Arial, sans-serif" fill="#302d33">
+    <text x="84" y="95" font-size="18" font-weight="700" letter-spacing="5" fill="#9182a4">HEMOPULSE · LOCAL SETUP</text>
+    <text x="80" y="182" font-family="Georgia, serif" font-size="62" fill="#302d33">Run it in VS Code.</text>
+    <text x="84" y="232" font-size="22" fill="#746e76">Two local servers. One connected screening experience.</text>
+    <g filter="url(#shadow)">
+      <rect x="78" y="296" width="500" height="420" rx="12" fill="#fffdf8"/>
+      <rect x="622" y="296" width="500" height="420" rx="12" fill="#fffdf8"/>
+      <rect x="78" y="754" width="500" height="420" rx="12" fill="#fffdf8"/>
+      <rect x="622" y="754" width="500" height="420" rx="12" fill="#fffdf8"/>
+    </g>
+    <g>
+      <circle cx="136" cy="360" r="31" fill="#eee8f1"/><text x="117" y="368" font-size="22" font-family="Georgia, serif" fill="#756584">01</text>
+      <text x="184" y="357" font-size="25" font-weight="700">Open the project</text>
+      <text x="120" y="421" font-size="18" fill="#746e76">In VS Code, choose:</text>
+      <rect x="120" y="449" width="414" height="58" rx="6" fill="#f4eef2"/>
+      <text x="142" y="485" font-size="18" font-weight="700">File → Open Folder…</text>
+      <text x="120" y="552" font-size="17" fill="#746e76">Select the HemoPulse folder containing</text>
+      <text x="120" y="582" font-size="17" fill="#746e76">app, frontend, and requirements.txt.</text>
+      <text x="120" y="649" font-size="14" letter-spacing="2" fill="#9182a4">PROJECT ROOT</text>
+    </g>
+    <g>
+      <circle cx="680" cy="360" r="31" fill="#eee8f1"/><text x="661" y="368" font-size="22" font-family="Georgia, serif" fill="#756584">02</text>
+      <text x="728" y="357" font-size="25" font-weight="700">Prepare Python</text>
+      <text x="664" y="421" font-size="18" fill="#746e76">Open a VS Code terminal and run:</text>
+      <rect x="664" y="449" width="414" height="120" rx="7" fill="url(#plum)"/>
+      <text x="686" y="489" font-family="Consolas, monospace" font-size="16" fill="#fffdf8">python -m venv .venv</text>
+      <text x="686" y="531" font-family="Consolas, monospace" font-size="15" fill="#e0d5e8">.\.venv\Scripts\python.exe</text>
+      <text x="686" y="554" font-family="Consolas, monospace" font-size="15" fill="#e0d5e8">-m pip install -r requirements.txt</text>
+      <text x="664" y="617" font-size="16" fill="#746e76">First install needs internet and may take a few minutes.</text>
+    </g>
+    <g>
+      <circle cx="136" cy="818" r="31" fill="#eee8f1"/><text x="117" y="826" font-size="22" font-family="Georgia, serif" fill="#756584">03</text>
+      <text x="184" y="815" font-size="25" font-weight="700">Start both tasks</text>
+      <text x="120" y="879" font-size="18" fill="#746e76">Choose Terminal → Run Task…</text>
+      <rect x="120" y="908" width="414" height="56" rx="6" fill="#f4eef2"/>
+      <circle cx="146" cy="936" r="5" fill="#b8abc7"/><text x="165" y="943" font-size="18" font-weight="700">HemoPulse: Start backend</text>
+      <rect x="120" y="978" width="414" height="56" rx="6" fill="#f4eef2"/>
+      <circle cx="146" cy="1006" r="5" fill="#b8abc7"/><text x="165" y="1013" font-size="18" font-weight="700">HemoPulse: Start frontend</text>
+      <text x="120" y="1080" font-size="17" fill="#746e76">Keep both VS Code terminals running.</text>
+    </g>
+    <g>
+      <circle cx="680" cy="818" r="31" fill="#eee8f1"/><text x="661" y="826" font-size="22" font-family="Georgia, serif" fill="#756584">04</text>
+      <text x="728" y="815" font-size="25" font-weight="700">Open the website</text>
+      <text x="664" y="879" font-size="18" fill="#746e76">Visit this address in your browser:</text>
+      <rect x="664" y="908" width="414" height="80" rx="7" fill="url(#plum)"/>
+      <text x="693" y="957" font-size="25" font-family="Consolas, monospace" fill="#fffdf8">127.0.0.1:5173</text>
+      <text x="664" y="1042" font-size="17" fill="#746e76">API: 127.0.0.1:8000</text>
+      <text x="664" y="1080" font-size="17" fill="#746e76">Stop either server with Ctrl+C in its terminal.</text>
+    </g>
+    <rect x="78" y="1218" width="1044" height="185" rx="12" fill="#342c38"/>
+    <text x="118" y="1266" font-size="13" font-weight="700" letter-spacing="3" fill="#d5cadf">A QUICK NOTE</text>
+    <text x="118" y="1314" font-size="19" fill="#fffdf8">Accounts and facilities need Supabase settings in a local .env file.</text>
+    <text x="118" y="1351" font-size="18" fill="#d6ced7">The screening model is not medically validated and is not a diagnosis.</text>
+    <text x="82" y="1480" font-size="16" fill="#746e76">HemoPulse · English is the default · 22 scheduled languages available</text>
+    <text x="1087" y="1480" text-anchor="end" font-size="15" fill="#9182a4">LOCALHOST</text>
+  </g>
+</svg>
